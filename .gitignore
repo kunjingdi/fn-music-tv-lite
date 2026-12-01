@@ -1,0 +1,18 @@
+# 签名证书与密码（丢了就没法给已装用户推升级包）
+*.keystore
+keystore.env
+
+# 签好名的安装包（走 Release）
+*.apk
+
+# 构建临时
+build/
+_备份/
+
+# 编辑器/系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.workbuddy/
+.env.local

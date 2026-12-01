@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  咔一下子音乐 · 轻装版（Android 4.0+）
+
+  和 TV 版是两个完全独立的 App：
+  · TV 版界面在 WebView 里，靠 CSS 变量和 async/await，7.0 以下跑不动
+  · 这个版本一行网页都没有，纯 Java 控件，minSdk 14（Android 4.0）
+
+  package 用 .lite 后缀，可以和 TV 版并存安装，不会互相覆盖。
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.junze.fntv.lite"
+    android:versionCode="1"
+    android:versionName="0.1.0">
+
+    <!-- 4.0 时代没有 targetSdk 的运行时权限那一套，只声明网络 -->
+    <uses-sdk android:minSdkVersion="14" android:targetSdkVersion="28" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- 电视应用：不要触屏；手机也能装，方便调试 -->
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:banner="@drawable/banner"
+        android:label="@string/app_name"
+        android:theme="@android:style/Theme.NoTitleBar.Fullscreen"
+        android:hardwareAccelerated="false">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|keyboard|keyboardHidden|navigation|uiMode">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
